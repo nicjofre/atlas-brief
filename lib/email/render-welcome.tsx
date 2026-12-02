@@ -10,8 +10,10 @@ import { WelcomeEmail, type WelcomeCard } from './welcome-template'
 // on Fairfax, a building David owns; mail sent there has to reach him.
 export const MAILING_ADDRESS = '731 N Fairfax Ave · Los Angeles, CA 90046'
 
+// Only the part before the first comma, like the front page's kickers: some
+// neighborhoods are long CoStar strings ("Beverly Hills, North of Sunset ...").
 function tapeLabel(a: ArticleCard): string {
-  return a.listing?.property?.neighborhood ?? a.listing?.property?.city ?? 'The Tape'
+  return (a.listing?.property?.neighborhood ?? a.listing?.property?.city ?? 'The Tape').split(',')[0].trim()
 }
 
 // Builds the welcome email for one address: the newest Tape brief and the
