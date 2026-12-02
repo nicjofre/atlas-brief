@@ -17,8 +17,12 @@ function apDate(s: string | null | undefined): string {
   return `${MONTHS_AP[d.getUTCMonth()]} ${d.getUTCDate()}`
 }
 const href = (a: ArticleCard) => `/atlas-brief/${a.slug}`
+// Only the part before the first comma: some neighborhoods are long CoStar
+// strings ("Beverly Hills, North of Sunset ...") that ran under the thumbnail.
 const place = (a: ArticleCard) =>
-  a.kind === 'post' ? "Owner's Notes" : a.listing?.property?.neighborhood ?? a.listing?.property?.city ?? 'The Tape'
+  a.kind === 'post'
+    ? "Owner's Notes"
+    : (a.listing?.property?.neighborhood ?? a.listing?.property?.city ?? 'The Tape').split(',')[0].trim()
 // The kicker's first item: a deal's place in red text, or, for David's posts,
 // a small blue ribbon tag so his entries stand out in the news by date.
 function Tag({ a }: { a: ArticleCard }) {
