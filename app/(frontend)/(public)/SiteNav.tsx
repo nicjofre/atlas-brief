@@ -31,8 +31,13 @@ export default function SiteNav() {
         // Not sticky — a flag this tall would eat the screen.
         <header className="mast">
           <div className="mast-inner">
+            {/* David's header (2026-12-01): edition line, the name, a short
+                red rule, and the promise. Was: "A Journal of Los Angeles Real
+                Estate · David Safai, Owner/Operator/Builder" in grey italic. */}
+            <p className="mast-edition">Los Angeles Edition</p>
             <h1 className="mast-wordmark"><Link href="/">Atlas <em>Brief</em></Link></h1>
-            <p className="mast-tag">A Journal of Los Angeles Real Estate &middot; David Safai, Owner/Operator/Builder</p>
+            <span className="mast-rule" aria-hidden="true" />
+            <p className="mast-tag">Who bought it. What they paid. Why it matters.</p>
           </div>
           <nav className="mast-nav" aria-label="Sections">
             <button
