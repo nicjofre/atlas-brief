@@ -244,6 +244,160 @@
   color: var(--rule);
 }
 
+/* ---------------------------------------------------------------------------
+   2026-11-07 — the Tape's header, in blue (section.css, the 2026-11-04
+   blocks): "Owner's Notes" in bold Times on the left, "Notes" blue the way
+   "Tape" is red; the description beside it in bold italic navy; the dateline
+   under in sentence case. No small wordmark, no underline, no grey rule under
+   the band.
+
+   BACKUP — the masthead rules above this block are the old centred header,
+   untouched. Deleting this block (and restoring the markup parked in
+   page.tsx) brings it back. Delete only after Lucas confirms.
+   --------------------------------------------------------------------------- */
+.dp-masthead { border-bottom: 0; }
+.dp-masthead-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+  text-align: left;
+  padding: clamp(28px, 3.4vw, 48px) var(--pad-x) 0;
+}
+.dp-masthead h1 {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: clamp(40px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--brand-navy);
+  white-space: nowrap;
+}
+/* Whole title navy (Lucas, 2026-11-07). Was "Notes" in var(--brand-blue). */
+.dp-masthead h1 em { font-style: normal; color: var(--brand-navy); }
+.dp-about {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.55;
+  color: var(--brand-navy);
+  text-wrap: balance;
+}
+.dp-dateline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: flex-start;
+  gap: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dp-dateline span::after { content: ",\00a0"; margin-left: 0; color: inherit; }
+/* The package sits closer under the header, as on the Tape. */
+.dp-package .top-stories { padding-top: clamp(24px, 2.8vw, 40px); }
+@media (max-width: 720px) {
+  .dp-masthead-inner { grid-template-columns: 1fr; column-gap: 0; }
+  .dp-masthead h1 { white-space: normal; }
+  .dp-about { grid-column: 1; grid-row: 2; margin: 2px 0 10px; }
+  .dp-dateline { grid-row: 3; }
+}
+
+/* ---------------------------------------------------------------------------
+   2026-11-18 (Lucas: "match" the Tape's new header). Stacked on one left edge:
+   title, then the description under it in regular weight, upright, 16px, the
+   softer ink, full width. No dateline (removed in page.tsx: essays don't need
+   today's date). The description's bottom margin stands in for the dateline's
+   line so the gap to the package matches the Tape.
+   Was: description beside the title, centred, bold italic navy
+   clamp(18px, 1.55vw, 22px), gap clamp(40px, 7vw, 110px). Delete to go back.
+   --------------------------------------------------------------------------- */
+.dp-masthead-inner {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+  align-items: start;
+}
+.dp-masthead h1 { grid-column: 1; grid-row: 1; margin-bottom: 10px; }
+.dp-about {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  max-width: none;
+  margin: 0 0 30px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------------------
+   2026-11-19 feedback round (Nic: Owner's Notes and the Tape should be the
+   same). The Tape's header (section.css, 2026-11-19): title on the left, the
+   description beside it on one line, regular 18px body ink, close to the
+   title, centred on it; one line on wide screens, wrapping below 1360px and
+   stacking on phones. Overrides the stacked block above; delete to go back.
+   --------------------------------------------------------------------------- */
+@media (min-width: 721px) {
+  .dp-masthead-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(24px, 2.4vw, 36px);
+    align-items: center;
+  }
+  .dp-masthead h1 { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  /* Centred on the title as on the Tape (Lucas, 2026-11-19: "mirror the
+     Tape's alignment"). The Nov 18 stacked block had pinned it to the top with
+     align-self: start. */
+  .dp-about { grid-column: 2; grid-row: 1; margin: 0; align-self: center; justify-self: start; }
+}
+/* The description set exactly as the Tape's .cat-about (section.css,
+   2026-11-19): sans, regular, upright, 18px, line-height 1.45, body ink, no
+   width cap, no margin; one line from 1360px. Spacing as the Tape's: title to
+   description clamp(24px, 2.4vw, 36px), centred on the title, title margin 0,
+   header padding clamp(28px, 3.4vw, 48px) on top, the package
+   clamp(12px, 1.4vw, 20px) under it (now from section.css's .cat-package). */
+.dp-about {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  max-width: none;
+  text-wrap: wrap;
+}
+/* The whole title, both words, in the light blue (Lucas, 2026-11-19). Was all
+   navy (2026-11-07). */
+.dp-masthead h1,
+.dp-masthead h1 em { font-style: normal; color: var(--brand-blue); }
+/* OFF 2026-11-25 (Lucas): the longer description would run off the page on
+   one line; two lines, as on the Tape. Was:
+   @media (min-width: 1360px) {
+     .dp-about { white-space: nowrap; }
+   } */
+.dp-about { text-wrap: balance; }
+@media (max-width: 720px) {
+  .dp-about { margin: 6px 0 0; }
+}
+/* Space under the header as on the Tape (it was the description's 30px
+   bottom margin standing in for a dateline). */
+.dp-package .top-stories { padding-top: clamp(24px, 2.6vw, 36px); }
+
 /* ---- The package -------------------------------------------------------
    TopStories ships red kickers (top-stories.css line 18) because the front
    page and the Tape are the red stream. On this page they're blue, like the
@@ -251,6 +405,183 @@
    is untouched everywhere else; the extra class also wins on specificity, so
    stylesheet order doesn't matter. */
 .dp-package .ts-kicker span { color: var(--brand-blue); }
+
+/* ---------------------------------------------------------------------------
+   TRIAL 2026-11-18 (Lucas): words lead. The latest essay big on the left
+   (7 of 12 columns), photo over its text, no "Latest" label and no category
+   kicker, just the date. "Most recent" beside it as a dated headline list, no
+   photos (nine entries, page.tsx), headed in bold Times like the Tape.
+   Tried earlier the same day: the lead full width with Most recent as a row of
+   5 under it (photo "way too large"); the text beside the photo (Lucas:
+   underneath); six photo cards 2x3 on the right plus four dated headlines
+   under the lead (three layouts at once, a photo wall: too busy).
+   Was before all that: lead 7fr | stack 4fr side by side with a column rule
+   (top-stories.css .no-rail). Delete this block to go back.
+   --------------------------------------------------------------------------- */
+.dp-package .ts-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important;
+  column-gap: clamp(24px, 2.6vw, 40px);
+  align-items: start;
+}
+.dp-package .ts-grid > * + * { border-left: 0; padding-left: 0; }
+/* "Most recent": bold Times navy, sentence case, no rule (the Tape's heads). */
+.dp-package .ts-stack > .ts-col-hed {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--brand-navy);
+}
+/* Cream panel behind "Most recent" (Lucas, 2026-11-18). Cream means David's
+   own voice sitewide: the front page's Owner's Notes column and About's
+   buildings use the same #FAF7F1. Cream only, no navy band. Keep it off the
+   Tape. Delete to go back to white. */
+.dp-package .ts-stack {
+  background: #FAF7F1;
+  /* Sized down (Lucas, 2026-11-18). Was clamp(18px, 2vw, 26px) all round. */
+  padding: 14px clamp(14px, 1.4vw, 18px) 8px;
+}
+@media (max-width: 720px) {
+  .dp-package .ts-stack { padding: 14px 14px 6px; }
+}
+/* Each entry: date in a narrow column, headline beside it. No photo, no
+   category. A faint rule between entries. */
+.dp-package .ts-stack .ts-item {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.dp-package .ts-stack .ts-col-hed + .ts-item { border-top: 0; padding-top: 10px; }
+.dp-package .ts-stack .ts-item-img { display: none; }
+.dp-package .ts-stack .ts-item-text {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: baseline;
+}
+.dp-package .ts-stack .ts-kicker { margin: 0; white-space: nowrap; }
+.dp-package .ts-kicker span { display: none; }   /* the "ESSAY" label, lead too */
+
+/* TRIAL 2026-11-18 (Lucas: "see how this was styled on the home page? I like
+   it"): the lead gets the front page's Owner's Notes treatment
+   (front-top.css .ft-diary-tag and .ft-hl): a blue ribbon tag notched at the
+   end, and a light-blue marker behind the headline. The ribbon carries the
+   post's own category label. Delete to go back to the plain date + headline. */
+.dp-package .ts-lead .ts-kicker { align-items: center; gap: 2px 14px; }
+.dp-package .ts-lead .ts-kicker span {
+  display: inline-block;
+  padding: 4px 18px 4px 9px;
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+.dp-package .ts-lead-hed a {
+  background: #DCE8FB;
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Expanded (Lucas, 2026-11-18): the same marker on the archive's big essay
+   (each archive page opens with it), and on the Most recent list only on
+   hover, in place of the underline. */
+.dp-feed .tpc-card:first-child .tpc-hed a {
+  background: #DCE8FB;
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Hover on this page is an underline everywhere (Lucas, 2026-11-18), on the
+   lead, the Most recent list and the archive alike. The blue marker on hover
+   in Most recent was tried and replaced. */
+.dp-package .ts-lead-hed a:hover,
+.dp-package .ts-item-hed a:hover,
+.dp-feed .tpc-hed a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.dp-package .ts-stack .ts-item-hed { font-size: 17px; line-height: 1.25; text-wrap: pretty; }
+/* "LATEST" and the rule under it removed from view (Lucas, 2026-11-18: "looks
+   weird now"). Kept for screen readers. Delete to bring them back. */
+.dp-package .ts-lead > .ts-col-hed {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .dp-package .ts-grid { grid-template-columns: minmax(0, 1fr) !important; row-gap: 32px; }
+}
+/* NOTE 2026-11-19: everything scoped .dp-package above is no longer used: the
+   top section now carries the Tape's classes (.cat-package, from
+   ../sections/[section]/section.css) with .dp-tape-format below. Kept as the
+   record of the Nov 18 layout until Lucas confirms. */
+
+/* ---------------------------------------------------------------------------
+   2026-11-19: the Tape's top section in Owner's Notes' colours. Blue where the
+   Tape is red: kickers, the hand-drawn lines. The panel under the lead links
+   to the Tape, so its link keeps the Tape's red.
+   --------------------------------------------------------------------------- */
+/* .cat-package.dp-tape-format (both classes) so these outrank section.css's
+   .cat-package rules whatever order the two stylesheets load in: the line
+   stayed red with the single class (Lucas, 2026-11-19). */
+.cat-package.dp-tape-format .ts-kicker span { color: var(--brand-blue); }
+.cat-package.dp-tape-format .cat-hand-line path { stroke: var(--brand-blue); }
+.cat-package.dp-tape-format .cat-notes-dek a { color: var(--brand-red); }
+/* The Recent essays carousel's current dot in blue (Lucas, 2026-11-19); the
+   Tape's is red (section.css .wk-dot.is-active). */
+.cat-package.dp-tape-format .wk-dot.is-active {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+
+/* 2026-11-19: the Tape's archive (section.css .cat-archive-hed, cards.css
+   .tpc-tape mixed layout) in blue. Selectors carry an extra class so they
+   outrank the Tape's red ones whatever order the stylesheets load in. The
+   .dp-feed rules further down belong to the Nov 18 layout and no longer apply
+   (the section is .archive-feed.dp-archive now). */
+.dp-archive h2.cat-archive-hed .cat-hand-line path { stroke: var(--brand-blue); }
+.tpc-dispatch.tpc-tape .tpc-kicker { color: var(--brand-blue); }
+
+/* Condensed a touch (Lucas, 2026-11-19), Owner's Notes only; the Tape keeps
+   cards.css's sizes. Shorter photos (5:2, the Tape's are 2:1), tighter gaps,
+   headlines a step down. Delete to match the Tape exactly. */
+.tpc-dispatch.tpc-tape .tpc-grid { gap: clamp(16px, 1.6vw, 22px) clamp(14px, 1.5vw, 22px); }
+.tpc-dispatch.tpc-tape .tpc-thumb { margin-bottom: 6px; }
+.tpc-dispatch.tpc-tape .tpc-thumb img,
+.tpc-dispatch.tpc-tape .tpc-plate { aspect-ratio: 5 / 2; }
+.tpc-dispatch.tpc-tape .tpc-hed { font-size: 15px; }
+@media (min-width: 1101px) {
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 1) .tpc-thumb,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n) .tpc-thumb { aspect-ratio: 5 / 2; margin-bottom: 8px; }
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 1) .tpc-thumb img,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n) .tpc-thumb img { aspect-ratio: auto; }
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 2) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 3) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 4) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 5) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 9) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 10) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 11) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 12) .tpc-hed { font-size: 14px; }
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n + 1) .tpc-hed,
+  .tpc-dispatch.tpc-tape .tpc-card:nth-child(13n) .tpc-hed { font-size: clamp(20px, 1.7vw, 23px); }
+}
 
 /* ---- Feed band ----------------------------------------------------------
    The grid and pager themselves come from ../cards.css. This is just the band
@@ -332,3 +663,189 @@
   .dp-deck { display: none; }
 }
    --------------------------------------------------------------------------- */
+
+/* ===========================================================================
+   2026-11-06 — MOCK: the archive as one big essay plus a list of headlines
+   (Lucas's pick, option C). Owner's Notes only; the Tape has its own layout.
+
+   BACKUP — the archive as it was before this block (design/touch-up @ 603a980).
+   Everything ABOVE this line is that page, untouched, including the 4-across
+   grid from ../cards.css and:
+     .dp-feed { padding: clamp(36px, 4.5vw, 64px) 0 clamp(56px, 7vw, 96px);
+                border-top: 1px solid var(--ink);
+                border-bottom: 1px solid var(--ink); }
+   To restore it exactly: delete from here to the end of the file, and in
+   page.tsx take pageSize={9} off CardFeed (the default is 24).
+   Delete this note only after Lucas confirms.
+   =========================================================================== */
+.dp-feed { border-top: 0; border-bottom: 0; }
+/* The pager below already says where you are. */
+.dp-feed .tpc-bar { display: none; }
+
+.dp-feed .tpc-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+/* The list: date, then headline. No photo or description; lazy photos that
+   aren't displayed don't download, so this page stays light. */
+.dp-feed .tpc-card {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: baseline;
+  padding: 11px 0;
+}
+.dp-feed .tpc-thumb,
+.dp-feed .tpc-kicker,
+.dp-feed .tpc-dek { display: none; }
+.dp-feed .tpc-meta {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dp-feed .tpc-hed {
+  font-size: 17px;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+/* The big essay: photo, date, headline, description. Spans the eight rows of
+   the list beside it. */
+.dp-feed .tpc-card:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  display: flex;
+  padding: 0;
+}
+.dp-feed .tpc-card:first-child .tpc-thumb { display: block; margin-bottom: 12px; }
+.dp-feed .tpc-card:first-child .tpc-meta { margin-bottom: 6px; }
+.dp-feed .tpc-card:first-child .tpc-hed {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.dp-feed .tpc-card:first-child .tpc-dek {
+  display: -webkit-box;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.45;
+  -webkit-line-clamp: 4;
+}
+
+@media (max-width: 820px) {
+  .dp-feed .tpc-grid { grid-template-columns: minmax(0, 1fr); }
+  .dp-feed .tpc-card { grid-column: 1; }
+  .dp-feed .tpc-card:first-child { grid-row: auto; margin-bottom: 18px; }
+}
+
+/* ===========================================================================
+   TRIAL 2026-11-18 (Lucas: "the same thing we did with the Tape archive"):
+   two big essays a page on opposite sides, the dated headlines filling the
+   space beside each, the way the Tape's small cards sit beside its big ones.
+   14 a page (pageSize in page.tsx):
+     card 1      big, left (7 of 12 columns), beside headlines 2-7
+     cards 8-13  headlines, left (5 of 12), beside card 14
+     card 14     big, right
+   Overrides the one-big-essay mock above (option C, 9 a page); delete this
+   block and set pageSize back to 9 to return to it.
+   =========================================================================== */
+@media (min-width: 821px) {
+  .dp-feed .tpc-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dp-feed .tpc-card { grid-column: 8 / -1; }
+  .dp-feed .tpc-card:nth-child(n+8) { grid-column: 1 / 6; }
+  .dp-feed .tpc-card:first-child { grid-column: 1 / 8; grid-row: 1 / span 6; }
+  .dp-feed .tpc-card:nth-child(14) { grid-column: 6 / -1; grid-row: 7 / span 6; }
+  /* Room between the two halves. */
+  .dp-feed .tpc-card:nth-child(8) { margin-top: clamp(28px, 3vw, 44px); }
+  .dp-feed .tpc-card:nth-child(14) { padding-top: clamp(28px, 3vw, 44px); }
+}
+/* Card 14 dressed like card 1: photo, bigger headline with the blue marker,
+   description. */
+.dp-feed .tpc-card:nth-child(14) { display: flex; }
+.dp-feed .tpc-card:nth-child(14) .tpc-thumb { display: block; margin-bottom: 12px; }
+.dp-feed .tpc-card:nth-child(14) .tpc-meta { margin-bottom: 6px; }
+.dp-feed .tpc-card:nth-child(14) .tpc-hed {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.dp-feed .tpc-card:nth-child(14) .tpc-hed a {
+  background: #DCE8FB;
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.dp-feed .tpc-card:nth-child(14) .tpc-dek {
+  display: -webkit-box;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.45;
+  -webkit-line-clamp: 4;
+}
+
+/* Less white space between the top section and the archive (Lucas,
+   2026-11-18: "condense this"). Was the package's clamp(28px, 3.5vw, 48px)
+   bottom padding plus the feed's clamp(28px, 3.4vw, 48px) top padding. */
+.dp-package .top-stories { padding-bottom: clamp(12px, 1.4vw, 20px); }
+.dp-feed { padding-top: clamp(12px, 1.4vw, 20px); }
+/* "Archive", as on the Tape: bold Times navy, then a hand-drawn line to the
+   edge, in this page's blue rather than the Tape's red. */
+.dp-archive-hed {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--brand-navy);
+}
+.dp-archive-hed span { white-space: nowrap; }
+.dp-archive-hed svg { flex: 1; width: 0; height: 10px; overflow: visible; margin-right: -5px; }
+.dp-archive-hed path {
+  fill: none;
+  stroke: var(--brand-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Smaller big essays (Lucas, 2026-11-18: "shrink those"). Narrower (5 of 12
+   columns, was 7), a wider and shorter 2:1 photo, a smaller headline and a
+   three-line summary, like the Tape archive's size-down. The headlines beside
+   them get the room. Delete to go back to the bigger cards. */
+@media (min-width: 821px) {
+  .dp-feed .tpc-card { grid-column: 6 / -1; }
+  .dp-feed .tpc-card:nth-child(n+8) { grid-column: 1 / 8; }
+  .dp-feed .tpc-card:first-child { grid-column: 1 / 6; }
+  .dp-feed .tpc-card:nth-child(14) { grid-column: 8 / -1; }
+  /* Headlines packed at their own height (Lucas, 2026-11-18: "tighten the
+     gaps"). Each big essay spans its six headline rows plus a flexible
+     seventh row, so the extra height lands in that empty row under the
+     headlines instead of being spread between them. */
+  .dp-feed .tpc-grid { grid-template-rows: repeat(6, auto) 1fr repeat(6, auto) 1fr; }
+  .dp-feed .tpc-card:first-child { grid-row: 1 / span 7; }
+  .dp-feed .tpc-card:nth-child(14) { grid-row: 8 / span 7; }
+}
+.dp-feed .tpc-card:first-child .tpc-thumb img,
+.dp-feed .tpc-card:nth-child(14) .tpc-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+.dp-feed .tpc-card:first-child .tpc-hed,
+.dp-feed .tpc-card:nth-child(14) .tpc-hed { font-size: clamp(20px, 1.8vw, 24px); }
+.dp-feed .tpc-card:first-child .tpc-dek,
+.dp-feed .tpc-card:nth-child(14) .tpc-dek {
+  margin-top: 8px;
+  font-size: 16px;
+  -webkit-line-clamp: 3;
+}

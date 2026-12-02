@@ -266,3 +266,340 @@
   background: var(--brand-navy);
   border-color: var(--brand-navy);
 }
+
+/* ---------------------------------------------------------------------------
+   2026-11-04 — the Tape's kickers and plates in sentence case, overriding the
+   rules above. Scoped to .tpc-tape so Owner's Notes is untouched.
+
+   BACKUP — the rules as they were before (main @ f5a1a1e). They're still live
+   above; deleting this block restores them. Delete only after Lucas confirms.
+     .tpc-kicker    { font-weight: 700; letter-spacing: 0.06em;
+                      text-transform: uppercase; color: var(--brand-red); }
+     .tpc-plate span { font-family: var(--mono); font-size: 11px;
+                      line-height: 1.35; letter-spacing: 0.06em;
+                      text-transform: uppercase; color: rgba(255,255,255,0.86); }
+   --------------------------------------------------------------------------- */
+.tpc-tape .tpc-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tpc-tape .tpc-plate span {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   2026-11-04 — the Tape archive, slimmed: five across on desktop (photo, place
+   and date, headline; the details line moved into the preview), and a preview
+   dialog on click (ArchivePreview.tsx). Tape only: .tpc-tape and .tpv exist
+   nowhere else. Delete this block, the onPreview wiring in CardFeed.tsx and
+   pageSize={15} in sections/[section]/page.tsx to go back.
+   --------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+   2026-11-06 — the archive in mixed sizes, after HuffPost (Lucas: the bottom
+   half was too dense). Thirteen to a page on a twelve-column grid:
+     [ big big ][ a ][ b ]     1 at half width, 2 to 5 in a block beside it
+     [ big big ][ c ][ d ]
+     [  e  ][  f  ][  g  ]     6, 7, 8 at a third each
+     [ h ][ i ][ big big ]     9 to 12 in a block, 13 big on the other side
+     [ j ][ k ][ big big ]
+   Every second page is the mirror image (.is-mirrored, set in CardFeed.tsx), so
+   turning the page doesn't land on the same layout (Lucas, 2026-11-06).
+   A short last page simply stops where it runs out; Lucas is fine with that.
+   Tape only. Owner's Notes keeps the plain grid.
+
+   BACKUP — the five-across archive this replaced (22aa001), with pageSize={15}
+   in sections/[section]/page.tsx (now 13). Delete only after Lucas confirms.
+     @media (min-width: 1101px) {
+       .tpc-tape .tpc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+     }
+     .tpc-tape .tpc-hed { font-size: 15px; }
+   --------------------------------------------------------------------------- */
+/* Everything a size down (Lucas, 2026-11-06: "large right now"), same layout.
+   BACKUP — the sizes as first approved (ca85eba). Delete only after Lucas confirms.
+     grid gap clamp(28px, 3vw, 44px) clamp(20px, 2.4vw, 36px)
+     headlines: all 19px; beside the big posts 17px;
+       big clamp(24px, 2.2vw, 30px); big on tablet and phone 26px
+     meta 12px; kicker 12px; photos 16:9; big photo gap 14px */
+.tpc-tape .tpc-grid {
+  gap: clamp(20px, 2vw, 28px) clamp(16px, 1.8vw, 26px);
+}
+.tpc-tape .tpc-hed { font-size: 16px; }
+.tpc-tape .tpc-meta,
+.tpc-tape .tpc-kicker { font-size: 11.5px; }
+.tpc-tape .tpc-thumb { margin-bottom: 8px; }
+.tpc-tape .tpc-thumb img,
+.tpc-tape .tpc-plate { aspect-ratio: 2 / 1; }
+
+/* Photos fade in over a soft grey block as they load, instead of popping in
+   (Lucas, 2026-11-06). The class comes from CardFeed.tsx, so this only hides a
+   photo where scripts are running to reveal it again. */
+.tpc-tape .tpc-thumb { background: var(--rule-soft); }
+.tpc-tape .tpc-thumb img { transition: opacity .35s ease; }
+@media (scripting: enabled) {
+  .tpc-tape .tpc-thumb img:not(.is-loaded) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpc-tape .tpc-thumb img { transition: none; }
+}
+
+@media (min-width: 1101px) {
+  .tpc-tape .tpc-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    /* Lets 13 climb back up beside the block of 9 to 12. */
+    grid-auto-flow: dense;
+  }
+  .tpc-tape .tpc-card { grid-column: span 3; }
+  .tpc-tape .tpc-card:nth-child(13n + 1) { grid-column: 1 / span 6; grid-row: span 2; }
+  .tpc-tape .tpc-card:nth-child(13n + 6),
+  .tpc-tape .tpc-card:nth-child(13n + 7),
+  .tpc-tape .tpc-card:nth-child(13n + 8) { grid-column: span 4; }
+  .tpc-tape .tpc-card:nth-child(13n + 9),
+  .tpc-tape .tpc-card:nth-child(13n + 11) { grid-column: 1 / span 3; }
+  .tpc-tape .tpc-card:nth-child(13n + 10),
+  .tpc-tape .tpc-card:nth-child(13n + 12) { grid-column: 4 / span 3; }
+  .tpc-tape .tpc-card:nth-child(13n) { grid-column: 7 / span 6; grid-row: span 2; }
+
+  /* The mirrored page: the grid runs right to left, the cards inside don't. */
+  .tpc-tape .tpc-grid.is-mirrored { direction: rtl; }
+  .tpc-tape .tpc-grid.is-mirrored > .tpc-card { direction: ltr; }
+
+  /* The big photo grows to meet the bottom of the block beside it, so both
+     sides end level. 2:1 is its floor, for a short last page. */
+  .tpc-tape .tpc-card:nth-child(13n + 1) .tpc-thumb,
+  .tpc-tape .tpc-card:nth-child(13n) .tpc-thumb {
+    position: relative;
+    flex: 1 1 auto;
+    aspect-ratio: 2 / 1;
+    margin-bottom: 10px;
+  }
+  .tpc-tape .tpc-card:nth-child(13n + 1) .tpc-thumb img,
+  .tpc-tape .tpc-card:nth-child(13n) .tpc-thumb img,
+  .tpc-tape .tpc-card:nth-child(13n + 1) .tpc-plate,
+  .tpc-tape .tpc-card:nth-child(13n) .tpc-plate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* The narrowest cards, in the blocks beside the big ones. */
+  .tpc-tape .tpc-card:nth-child(13n + 2) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 3) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 4) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 5) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 9) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 10) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 11) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 12) .tpc-hed { font-size: 15px; }
+
+  /* A step below the "Latest" headline, so the top of the page still leads. */
+  .tpc-tape .tpc-card:nth-child(13n + 1) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n) .tpc-hed {
+    font-size: clamp(22px, 1.9vw, 25px);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+  }
+}
+
+/* Tablet: two across, with 1, 8 and 13 full width, which leaves no holes on a
+   full page. Phone: one column, same three big. Mirroring is desktop only. */
+@media (max-width: 1100px) {
+  .tpc-tape .tpc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpc-tape .tpc-card:nth-child(13n + 1),
+  .tpc-tape .tpc-card:nth-child(13n + 8),
+  .tpc-tape .tpc-card:nth-child(13n) { grid-column: 1 / -1; }
+  .tpc-tape .tpc-card:nth-child(13n + 1) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n + 8) .tpc-hed,
+  .tpc-tape .tpc-card:nth-child(13n) .tpc-hed {
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+}
+@media (max-width: 460px) {
+  .tpc-tape .tpc-grid { grid-template-columns: 1fr; }
+}
+
+/* The dialog. Centred card on desktop, a sheet from the bottom on phones. */
+.tpv {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--ink);
+  overflow: auto;
+  box-shadow: 0 18px 50px rgba(6, 24, 50, 0.28);
+}
+.tpv::backdrop { background: rgba(6, 12, 30, 0.62); }
+.tpv[open] { animation: tpv-in 180ms cubic-bezier(.2, .7, .3, 1) both; }
+.tpv[open]::backdrop { animation: tpv-fade-in 200ms ease-out both; }
+.tpv.is-closing { animation: tpv-out 160ms ease-in both; }
+.tpv.is-closing::backdrop { animation: tpv-fade-out 160ms ease-in both; }
+@keyframes tpv-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes tpv-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(6px) scale(.99); } }
+@keyframes tpv-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tpv-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.tpv-card { position: relative; }
+.tpv-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brand-navy);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tpv-x:hover { background: #FFFFFF; }
+.tpv-x:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.tpv-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--rule-soft);
+}
+.tpv-body { padding: 20px 24px 24px; }
+/* The sold / for sale block, back where it has room to be information. Flat,
+   no shadow: the old badge's inset shadow and spaced caps read as a sticker. */
+.tpv-status {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 9px;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.tpv-sold    { background: #A31414; }
+.tpv-forsale { background: #0A5417; }
+.tpv-other   { background: var(--brand-navy); }
+.tpv-hed {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.tpv-meta { margin: 0 0 12px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.tpv-blurb {
+  margin: 0 0 20px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tpv-more {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 2px;
+  background: var(--brand-red);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: background-color .15s;
+}
+.tpv-more:hover { background: #C42A2A; color: #FFFFFF; }
+.tpv-more:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .tpv {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 88vh;
+    margin: auto 0 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .tpv[open] { animation-name: tpv-sheet-in; }
+  .tpv.is-closing { animation-name: tpv-sheet-out; }
+  .tpv-body { padding: 18px 18px 28px; }
+}
+@keyframes tpv-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes tpv-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpv[open], .tpv[open]::backdrop, .tpv.is-closing, .tpv.is-closing::backdrop { animation: none; }
+}
+/* The close button's X, drawn and centred (was the × character). */
+.tpv-x { display: inline-flex; align-items: center; justify-content: center; }
+.tpv-x svg { display: block; }
+.tpv-x path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.tpv-card:focus { outline: none; }
+
+/* Preview additions (2026-11-04): the price as the one number, the headline
+   as a link, and Previous / Next beside Read more. */
+.tpv-hed a { color: inherit; text-decoration: none; }
+.tpv-hed a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tpv-hed a:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+.tpv-price {
+  margin: 2px 0 6px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--brand-navy);
+}
+/* TRIAL 2026-11-18 (Lucas): the price line now sits ABOVE the headline as
+   "Sold for $8M", replacing the SOLD box. A step smaller so the headline stays
+   the lead. Was margin 2px 0 6px, clamp(28px, 3vw, 34px). Delete to go back
+   (the markup change is in ArchivePreview.tsx). */
+.tpv-price {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.2vw, 26px);
+}
+/* Lucas's colour call (2026-11-18): "Sold for" red, "Asking" green. Other
+   statuses (under construction, off market) keep the navy above. Green is the
+   old for-sale badge's #0A5417. */
+.tpv-price-sold    { color: var(--brand-red); }
+.tpv-price-forsale { color: #0A5417; }
+.tpv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.tpv-nav { display: flex; gap: 18px; }
+.tpv-nav button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-navy);
+  cursor: pointer;
+}
+.tpv-nav button:hover:not(:disabled) { color: var(--brand-red); }
+.tpv-nav button:disabled { color: var(--rule); cursor: default; }
+.tpv-nav button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
