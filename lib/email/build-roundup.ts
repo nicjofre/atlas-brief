@@ -34,6 +34,21 @@ export function formatDispatchDate(d: Date): string {
   return `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`
 }
 
+// Same as the Tape page's dates: "Dec. 2", "Sept. 30".
+const MONTHS_AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
+function apDate(s: string | null | undefined): string {
+  if (!s) return ''
+  const d = new Date(s)
+  return Number.isNaN(d.getTime()) ? '' : `${MONTHS_AP[d.getUTCMonth()]} ${d.getUTCDate()}`
+}
+
+// The neighborhood, cut at the first comma like the front page's kickers
+// (some are long CoStar strings).
+function place(article: ArticleWithJoins): string {
+  const p = article.listing?.property
+  return (p?.neighborhood ?? p?.city ?? 'The Tape').split(',')[0].trim()
+}
+
 function kicker(article: ArticleWithJoins): string {
   const parts = [article.cat_label || 'Brief']
   if (article.status_tag) parts.push(article.status_tag)
@@ -58,6 +73,9 @@ export function buildRoundupDeal(
     heroUrl: opts.heroUrl,
     brokerTag: brokerTag(article),
     articleUrl: dispatchArticleUrl(article.slug, opts.readerToken || ''),
+    stream: 'tape',
+    place: place(article),
+    date: apDate(article.published_at),
   }
 }
 
@@ -74,6 +92,9 @@ export function buildRoundupDealFromPost(
     heroUrl: opts.heroUrl,
     brokerTag: null,
     articleUrl: dispatchArticleUrl(post.slug, opts.readerToken || ''),
+    stream: 'notes',
+    place: 'Owner’s Notes',
+    date: apDate(post.publishedAt),
   }
 }
 

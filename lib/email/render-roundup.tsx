@@ -6,6 +6,7 @@ import { resolveHeroUrl } from '@/lib/db/hero-url'
 import { siteBaseUrl } from './build-dispatch'
 import { buildRoundupDeal, buildRoundupDealFromPost } from './build-roundup'
 import { RoundupEmail } from './roundup-template'
+import { MAILING_ADDRESS } from './render-welcome'
 
 // Single source of truth for the roundup HTML — preview, test, and the live
 // broadcast all render through here so they're byte-identical. The greeting,
@@ -52,6 +53,7 @@ export async function renderRoundupHtml(args: {
       intro={args.intro}
       deals={deals}
       unsubscribeUrl={args.unsubscribeUrl}
+      mailingAddress={MAILING_ADDRESS}
     />,
     { pretty: false }
   )
